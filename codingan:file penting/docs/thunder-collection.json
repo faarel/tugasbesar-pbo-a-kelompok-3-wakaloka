@@ -1,0 +1,730 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Wakaloka API",
+  "dateExported": "2026-12-07T00:00:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "_id": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "1 - Skenario Sukses",
+      "containerId": "",
+      "created": "2026-12-07T00:00:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "3be82466-6ef8-4e54-b7e2-104b987276a7",
+      "name": "2 - Skenario Gagal (Uji Custom Exception & Validasi)",
+      "containerId": "",
+      "created": "2026-12-07T00:00:00.000Z",
+      "sortNum": 20000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "c8c863db-a297-4173-aad3-21e92240f581",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Daftar wisatawan",
+      "url": "{{base_url}}/daftar",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nama\": \"Aca Wisatawan\",\n  \"email\": \"aca@mail.test\",\n  \"no_telp\": \"08123456789\",\n  \"password\": \"rahasia123\",\n  \"peran\": \"wisatawan\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "11762271-4ace-4127-b927-33433c988567",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Daftar petugas (dengan kode)",
+      "url": "{{base_url}}/daftar",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nama\": \"Petugas Loket\",\n  \"email\": \"petugas@mail.test\",\n  \"no_telp\": \"08111111111\",\n  \"password\": \"rahasia123\",\n  \"peran\": \"petugas\",\n  \"kode_petugas\": \"{{kode_petugas}}\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "841b26c0-ff90-480b-a7a9-ae43d9b72e08",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Login wisatawan (salin data.token ke token_wisatawan)",
+      "url": "{{base_url}}/login",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"identitas\": \"aca@mail.test\",\n  \"password\": \"rahasia123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "eb1e7a5f-6561-4fde-8db1-bcbfae37d3f7",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Login petugas (salin data.token ke token_petugas)",
+      "url": "{{base_url}}/login",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"identitas\": \"petugas@mail.test\",\n  \"password\": \"rahasia123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "386a0d43-b5c4-4144-9649-0127f2ea6996",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Daftar wisata",
+      "url": "{{base_url}}/wisata",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "e9520381-2a78-478b-8cf1-1f75f1c5796c",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Cari wisata q=Tomia",
+      "url": "{{base_url}}/wisata?q=Tomia",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "502e424e-76cd-4f51-a1cc-1c2c8cc99806",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Detail wisata 1",
+      "url": "{{base_url}}/wisata/1",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "c35fa25c-de10-4417-9a1f-05ca6c377500",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Profil saya",
+      "url": "{{base_url}}/saya",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "a40b4102-6fdb-4b1c-8f7a-5919307773eb",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Buat pemesanan (salin data.tiket.id_tiket ke id_tiket)",
+      "url": "{{base_url}}/pemesanan",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_wisata\": 1,\n  \"tgl_kunjungan\": \"2026-12-25\",\n  \"jumlah_orang\": 2,\n  \"produk\": [\n    {\n      \"id_produk\": 1,\n      \"jumlah\": 1\n    }\n  ]\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "7cee6504-34bb-491b-91a0-878891330065",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Riwayat pemesanan",
+      "url": "{{base_url}}/pemesanan",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "80d7451c-468d-4def-96d4-b009b292f08a",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "E-tiket milik sendiri",
+      "url": "{{base_url}}/tiket/{{id_tiket}}",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      }
+    },
+    {
+      "_id": "4b96c80f-a751-46a1-bc98-44447aff9714",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Petugas cari tiket",
+      "url": "{{base_url}}/petugas/tiket/{{id_tiket}}",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_petugas}}"
+      }
+    },
+    {
+      "_id": "24666245-2d99-4bd3-833a-501bdbaa2d98",
+      "colId": "c1",
+      "containerId": "2f7de9d1-cd06-467a-9706-94bf1b6a0760",
+      "name": "Petugas validasi tiket",
+      "url": "{{base_url}}/petugas/tiket/{{id_tiket}}/validasi",
+      "method": "POST",
+      "sortNum": 130000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_petugas}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{}",
+        "form": []
+      }
+    },
+    {
+      "_id": "a0450d2a-6dce-4e06-8861-a1b3e86c4c71",
+      "colId": "c1",
+      "containerId": "3be82466-6ef8-4e54-b7e2-104b987276a7",
+      "name": "Daftar petugas kode salah (422)",
+      "url": "{{base_url}}/daftar",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.kode",
+          "action": "equal",
+          "value": "kode_petugas_salah"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nama\": \"Petugas Loket\",\n  \"email\": \"x@mail.test\",\n  \"no_telp\": \"08222222222\",\n  \"password\": \"rahasia123\",\n  \"peran\": \"petugas\",\n  \"kode_petugas\": \"SALAH\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "9b4b4e34-be71-4a74-a8fa-2a53d12b52d4",
+      "colId": "c1",
+      "containerId": "3be82466-6ef8-4e54-b7e2-104b987276a7",
+      "name": "Login password salah (401)",
+      "url": "{{base_url}}/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.kode",
+          "action": "equal",
+          "value": "kredensial_tidak_valid"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"identitas\": \"aca@mail.test\",\n  \"password\": \"salahsalah\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "0ff92c90-bb00-49f9-948c-280fd4343816",
+      "colId": "c1",
+      "containerId": "3be82466-6ef8-4e54-b7e2-104b987276a7",
+      "name": "Wisata tidak ada (404)",
+      "url": "{{base_url}}/wisata/999",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.kode",
+          "action": "equal",
+          "value": "wisata_tidak_ditemukan"
+        }
+      ]
+    },
+    {
+      "_id": "af7ab38e-45ec-4b52-9617-500faae65060",
+      "colId": "c1",
+      "containerId": "3be82466-6ef8-4e54-b7e2-104b987276a7",
+      "name": "Pemesanan tanpa token (401)",
+      "url": "{{base_url}}/pemesanan",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.kode",
+          "action": "equal",
+          "value": "tidak_terautentikasi"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_wisata\": 1,\n  \"tgl_kunjungan\": \"2026-12-25\",\n  \"jumlah_orang\": 2,\n  \"produk\": [\n    {\n      \"id_produk\": 1,\n      \"jumlah\": 1\n    }\n  ]\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "f3b3f377-d3ac-46ec-99ba-4a4e2067c63a",
+      "colId": "c1",
+      "containerId": "3be82466-6ef8-4e54-b7e2-104b987276a7",
+      "name": "Pemesanan dengan token petugas (403)",
+      "url": "{{base_url}}/pemesanan",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.kode",
+          "action": "equal",
+          "value": "akses_ditolak"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_petugas}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_wisata\": 1,\n  \"tgl_kunjungan\": \"2026-12-25\",\n  \"jumlah_orang\": 2,\n  \"produk\": [\n    {\n      \"id_produk\": 1,\n      \"jumlah\": 1\n    }\n  ]\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "65b2a0c5-6597-4d93-ae4b-ad3a5d93a4bd",
+      "colId": "c1",
+      "containerId": "3be82466-6ef8-4e54-b7e2-104b987276a7",
+      "name": "Produk bukan milik wisata (422)",
+      "url": "{{base_url}}/pemesanan",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.kode",
+          "action": "equal",
+          "value": "produk_bukan_milik_wisata"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_wisatawan}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_wisata\": 2,\n  \"tgl_kunjungan\": \"2026-12-25\",\n  \"jumlah_orang\": 2,\n  \"produk\": [\n    {\n      \"id_produk\": 1,\n      \"jumlah\": 1\n    }\n  ]\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "cac14287-f1c4-45eb-9e49-0069af3d24a5",
+      "colId": "c1",
+      "containerId": "3be82466-6ef8-4e54-b7e2-104b987276a7",
+      "name": "Validasi ulang tiket terpakai (409)",
+      "url": "{{base_url}}/petugas/tiket/{{id_tiket}}/validasi",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-12-07T00:00:00.000Z",
+      "modified": "2026-12-07T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.kode",
+          "action": "equal",
+          "value": "tiket_sudah_digunakan"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token_petugas}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{}",
+        "form": []
+      }
+    }
+  ]
+}

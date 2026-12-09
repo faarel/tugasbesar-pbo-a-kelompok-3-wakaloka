@@ -1,0 +1,86 @@
+@startuml class-diagram
+title Class Diagram - Wakaloka
+skinparam shadowing false
+skinparam dpi 200
+skinparam defaultFontName SansSerif
+
+class Pengguna {
+  - id_pengguna: int
+  - nama: string
+  - email: string
+  - no_telp: string
+  - password_hash: string
+  - peran: enum
+  - token_hash: string
+  --
+  + daftar()
+  + login()
+  + logout()
+  + detailPengguna()
+}
+
+class Wisata {
+  - id_wisata: int
+  - nama_wisata: string
+  - kategori: string
+  - deskripsi: string
+  - harga_tiket: int
+  - rating: decimal
+  - foto: string
+  --
+  + daftarWisata()
+  + detailWisata()
+  + produkDenganId()
+}
+
+class ProdukUmkm {
+  - id_produk: int
+  - id_wisata: int
+  - nama_produk: string
+  - harga: int
+  --
+  + detailProduk()
+}
+
+class Pemesanan {
+  - id_pemesanan: int
+  - id_pengguna: int
+  - id_wisata: int
+  - tgl_pesan: datetime
+  - tgl_kunjungan: date
+  - jumlah_orang: int
+  - harga_tiket: int
+  - total: int
+  --
+  + createPemesanan()
+  + detailPemesanan()
+  + riwayatPemesanan()
+}
+
+class Tiket {
+  - id_tiket: string
+  - id_pemesanan: int
+  - status_tiket: enum
+  - tgl_berlaku: date
+  --
+  + detailTiket()
+  + statusEfektif()
+  + validasiTiket()
+}
+
+class DetailProdukPesanan {
+  - id_pemesanan: int
+  - id_produk: int
+  - jumlah: int
+  - harga_satuan: int
+  --
+  + addDetail()
+}
+
+Pengguna "1" -- "many" Pemesanan
+Wisata "1" -- "many" Pemesanan
+Wisata "1" -- "many" ProdukUmkm
+Pemesanan "1" -- "1" Tiket
+Pemesanan "1" -- "many" DetailProdukPesanan
+ProdukUmkm "1" -- "many" DetailProdukPesanan
+@enduml

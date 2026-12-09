@@ -1,0 +1,79 @@
+// ERD WakaLoka (format dbdiagram.io) untuk MySQL.
+// Gambar: docs/diagram/erd.png. Tempel isi file ini di https://dbdiagram.io/d untuk mengekspor ulang.
+
+Enum pengguna_peran_enum {
+  wisatawan
+  petugas
+}
+
+Enum tiket_status_tiket_enum {
+  aktif
+  terpakai
+}
+
+Table pengguna {
+  id_pengguna bigint [pk, increment, not null]
+  nama varchar(100) [not null]
+  email varchar(150) [unique, not null]
+  no_telp varchar(20) [unique, not null]
+  password_hash varchar(255) [not null]
+  peran pengguna_peran_enum [not null, default: 'wisatawan']
+  token_hash char(64) [note: 'hash SHA-256 dari token API']
+
+  indexes {
+    token_hash
+  }
+}
+
+Table wisata {
+  id_wisata bigint [pk, increment, not null]
+  nama_wisata varchar(100) [not null]
+  kategori varchar(50) [not null]
+  deskripsi text [not null]
+  harga_tiket int [not null]
+  rating decimal(2,1) [not null]
+  foto varchar(255) [not null]
+}
+
+Table produk_umkm {
+  id_produk bigint [pk, increment, not null]
+  id_wisata bigint [not null]
+  nama_produk varchar(100) [not null]
+  harga int [not null]
+}
+
+Table pemesanan {
+  id_pemesanan bigint [pk, increment, not null]
+  id_pengguna bigint [not null]
+  id_wisata bigint [not null]
+  tgl_pesan datetime [not null]
+  tgl_kunjungan date [not null]
+  jumlah_orang smallint [not null]
+  harga_tiket int [not null, note: 'salinan harga saat dipesan']
+  total int [not null]
+}
+
+Table tiket {
+  id_tiket char(36) [pk, not null, note: 'UUID']
+  id_pemesanan bigint [unique, not null]
+  status_tiket tiket_status_tiket_enum [not null, default: 'aktif', note: 'kedaluwarsa dihitung dari tgl_berlaku']
+  tgl_berlaku date [not null]
+}
+
+Table detail_produk_pesanan {
+  id_pemesanan bigint [not null]
+  id_produk bigint [not null]
+  jumlah smallint [not null]
+  harga_satuan int [not null]
+
+  indexes {
+    (id_pemesanan, id_produk) [pk]
+  }
+}
+
+Ref: produk_umkm.id_wisata > wisata.id_wisata [delete: cascade]
+Ref: pemesanan.id_pengguna > pengguna.id_pengguna
+Ref: pemesanan.id_wisata > wisata.id_wisata
+Ref: tiket.id_pemesanan - pemesanan.id_pemesanan
+Ref: detail_produk_pesanan.id_pemesanan > pemesanan.id_pemesanan [delete: cascade]
+Ref: detail_produk_pesanan.id_produk > produk_umkm.id_produk
